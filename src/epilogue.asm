@@ -302,6 +302,8 @@ Ppu_StatsTimeStart = Ppu_Nametable0_sName + sName::Tiles_u8_arr + \
     Credit8
     Boss8
     Dedication
+    Credit9
+    Credit10
     NUM_VALUES
 .ENDENUM
 
@@ -591,9 +593,10 @@ _Finish:
     d_addr Draw_sShapeTile_arr_ptr, 0
     D_END
 _Transfer_sXfer:
-    d_xfer_text_row 15, "ANNALOG"
+:   d_xfer_text_row 15, "ANNALOG"
     d_xfer_attr_upper $1b, 2, $50
     d_xfer_terminator
+    .assert * - :- <= $100, error
 .ENDPROC
 
 .PROC DataC_Title_Boss1_sEpiScene
@@ -611,9 +614,10 @@ _TerrainData:
 :   .incbin "out/epilogue/boss1.epi"
     .assert * - :- = 16 * 5, error
 _Transfer_sXfer:
-    d_xfer_text_row kBossDescRow, "Carnivorous Overgrowth"
+:   d_xfer_text_row kBossDescRow, "Carnivorous Overgrowth"
     d_xfer_text_row kBossNameRow, "POLYCLOPS"
     d_xfer_terminator
+    .assert * - :- <= $100, error
 _Draw_sShapeTile_arr:
     ;; Left-hand large eye:
     D_STRUCT sShapeTile
@@ -714,7 +718,7 @@ _TerrainData:
 :   .incbin "out/epilogue/boss2.epi"
     .assert * - :- = 16 * 5, error
 _Transfer_sXfer:
-    d_xfer_text_row kBossDescRow, "Mutant Abomination"
+:   d_xfer_text_row kBossDescRow, "Mutant Abomination"
     d_xfer_text_row kBossNameRow, "OUTBREAK"
     ;; Boss row 0:
     d_xfer_header kPpuCtrlFlagsHorz, Ppu_Boss2Row0Start
@@ -730,6 +734,7 @@ _Transfer_sXfer:
     d_xfer_header kPpuCtrlFlagsHorz, Ppu_Boss2Row3Start
     d_xfer_data $66, $67, $68, $69, $6a, $6b, $6c, $6d, $6e, $6f
     d_xfer_terminator
+    .assert * - :- <= $100, error
 _Draw_sShapeTile_arr:
     D_STRUCT sShapeTile
     d_byte DeltaX_i8, <-kTileWidthPx
@@ -802,7 +807,7 @@ _TerrainData:
 :   .incbin "out/epilogue/boss3.epi"
     .assert * - :- = 16 * 5, error
 _Transfer_sXfer:
-    d_xfer_text_row kBossDescRow, "Cryptic Fiend"
+:   d_xfer_text_row kBossDescRow, "Cryptic Fiend"
     d_xfer_text_row kBossNameRow, "DOOMGAZE"
     ;; Boss row 0:
     d_xfer_header kPpuCtrlFlagsHorz, Ppu_Boss3Row0Start
@@ -823,6 +828,7 @@ _Transfer_sXfer:
     d_xfer_header kPpuCtrlFlagsHorz, Ppu_Boss3EyeAttrs
     d_xfer_data $10
     d_xfer_terminator
+    .assert * - :- <= $100, error
 _Draw_sShapeTile_arr:
     D_STRUCT sShapeTile
     d_byte DeltaX_i8, 4
@@ -847,7 +853,7 @@ _TerrainData:
 :   .incbin "out/epilogue/boss4.epi"
     .assert * - :- = 16 * 5, error
 _Transfer_sXfer:
-    d_xfer_text_row kBossDescRow, "Lavaborn Spider"
+:   d_xfer_text_row kBossDescRow, "Lavaborn Spider"
     d_xfer_text_row kBossNameRow, "PYROFUGE"
     ;; Boss row 0:
     d_xfer_header kPpuCtrlFlagsHorz, Ppu_Boss4Row0Start
@@ -864,6 +870,7 @@ _Transfer_sXfer:
     d_xfer_header kPpuCtrlFlagsHorz, Ppu_Boss4Row3Start
     d_xfer_data $6b, $6f, $73, $ae, $af, $77, $7b, $7f
     d_xfer_terminator
+    .assert * - :- <= $100, error
 _Draw_sShapeTile_arr:
     D_STRUCT sShapeTile
     d_byte DeltaX_i8, <-kTileWidthPx
@@ -906,7 +913,7 @@ _TerrainData:
 :   .incbin "out/epilogue/boss5.epi"
     .assert * - :- = 16 * 5, error
 _Transfer_sXfer:
-    d_xfer_text_row kBossDescRow, "Gargantuan Annelid"
+:   d_xfer_text_row kBossDescRow, "Gargantuan Annelid"
     d_xfer_text_row kBossNameRow, "SALTWYRM"
     ;; Boss row 0:
     d_xfer_header kPpuCtrlFlagsHorz, Ppu_Boss5Row0Start
@@ -926,6 +933,7 @@ _Transfer_sXfer:
     .assert kTileIdBgTerrainConveyorFirst = $b8, error
     d_xfer_data $b9, $b9, $b9, $b9, $b9, $bd
     d_xfer_terminator
+    .assert * - :- <= $100, error
 _Draw_sShapeTile_arr:
     D_STRUCT sShapeTile
     d_byte DeltaX_i8, <-1
@@ -968,7 +976,7 @@ _TerrainData:
 :   .incbin "out/epilogue/boss6.epi"
     .assert * - :- = 16 * 5, error
 _Transfer_sXfer:
-    d_xfer_text_row kBossDescRow, "Antigravity Bivalve"
+:   d_xfer_text_row kBossDescRow, "Antigravity Bivalve"
     d_xfer_text_row kBossNameRow, "BOMBSHELL"
     ;; Boss row 0:
     d_xfer_header kPpuCtrlFlagsHorz, Ppu_Boss6Row0Start + 1
@@ -993,6 +1001,7 @@ _Transfer_sXfer:
     d_xfer_header kPpuCtrlFlagsHorz, Ppu_Boss6CoreAttrs
     d_xfer_data $50, $50
     d_xfer_terminator
+    .assert * - :- <= $100, error
 .ENDPROC
 
 .PROC DataC_Title_Boss7_sEpiScene
@@ -1010,9 +1019,10 @@ _TerrainData:
 :   .incbin "out/epilogue/boss7.epi"
     .assert * - :- = 16 * 5, error
 _Transfer_sXfer:
-    d_xfer_text_row kBossDescRow, "Forgotten Phantom"
+:   d_xfer_text_row kBossDescRow, "Forgotten Phantom"
     d_xfer_text_row kBossNameRow, "ALDA EGO"
     d_xfer_terminator
+    .assert * - :- <= $100, error
 _Draw_sShapeTile_arr:
     D_STRUCT sShapeTile
     d_byte DeltaX_i8, <-$0c
@@ -1055,9 +1065,10 @@ _TerrainData:
 :   .incbin "out/epilogue/boss8.epi"
     .assert * - :- = 16 * 5, error
 _Transfer_sXfer:
-    d_xfer_text_row kBossDescRow, "Defiant Warlord"
+:   d_xfer_text_row kBossDescRow, "Defiant Warlord"
     d_xfer_text_row kBossNameRow, "CHIEF GRONTA"
     d_xfer_terminator
+    .assert * - :- <= $100, error
 _Draw_sShapeTile_arr:
     D_STRUCT sShapeTile
     d_byte DeltaX_i8, <-$08
@@ -1121,10 +1132,11 @@ _Draw_sShapeTile_arr:
     d_addr Draw_sShapeTile_arr_ptr, 0
     D_END
 _Transfer_sXfer:
-    d_xfer_text_row 14, "DESIGN/PROGRAMMING"
+:   d_xfer_text_row 14, "DESIGN/PROGRAMMING"
     d_xfer_text_row 16, "Matthew Steele"
     d_xfer_attr_upper $19, 6, $50
     d_xfer_terminator
+    .assert * - :- <= $100, error
 .ENDPROC
 
 .PROC DataC_Title_Credit2_sEpiScene
@@ -1139,11 +1151,12 @@ _Transfer_sXfer:
     d_addr Draw_sShapeTile_arr_ptr, 0
     D_END
 _Transfer_sXfer:
-    d_xfer_text_row 13, "MUSIC"
+:   d_xfer_text_row 13, "MUSIC"
     d_xfer_text_row 15, "Jon Moran"
     d_xfer_text_row 16, "Matthew Steele"
     d_xfer_attr_upper $1b, 2, $05
     d_xfer_terminator
+    .assert * - :- <= $100, error
 .ENDPROC
 
 .PROC DataC_Title_Credit3_sEpiScene
@@ -1158,10 +1171,15 @@ _Transfer_sXfer:
     d_addr Draw_sShapeTile_arr_ptr, 0
     D_END
 _Transfer_sXfer:
-    d_xfer_text_row 14, "ASST. ART DIRECTOR"
-    d_xfer_text_row 16, "Stephanie Steele"
-    d_xfer_attr_upper $19, 6, $50
+:   d_xfer_text_row 12, "ADDITIONAL ART/DESIGN"
+    d_xfer_text_row 14, "Barbara Steele"
+    d_xfer_text_row 15, "Emily Steele"
+    d_xfer_text_row 16, "Guy Steele"
+    d_xfer_text_row 17, "Holly Steele"
+    d_xfer_text_row 18, "Stephanie Steele"
+    d_xfer_attr_upper $19, 6, $05
     d_xfer_terminator
+    .assert * - :- <= $100, error
 .ENDPROC
 
 .PROC DataC_Title_Credit4_sEpiScene
@@ -1176,14 +1194,19 @@ _Transfer_sXfer:
     d_addr Draw_sShapeTile_arr_ptr, 0
     D_END
 _Transfer_sXfer:
-    d_xfer_text_row 12, "BETA FEEDBACK"
-    d_xfer_text_row 14, "Cam Tenny"
-    d_xfer_text_row 15, "Costas Akrivoulis"
-    d_xfer_text_row 16, "Christopher DuBois"
-    d_xfer_text_row 17, "David Couzelis"
-    d_xfer_text_row 18, "Eric Chang"
-    d_xfer_attr_upper $1a, 4, $05
+:   d_xfer_text_row 10, "BETA FEEDBACK"
+    d_xfer_text_row 12, "Cam Tenny"
+    d_xfer_text_row 13, "Costas Akrivoulis"
+    d_xfer_text_row 14, "Christopher DuBois"
+    d_xfer_text_row 15, "David Couzelis"
+    d_xfer_text_row 16, "Eric Chang"
+    d_xfer_text_row 17, "Gus Prevas"
+    d_xfer_text_row 18, "Jon Moran"
+    d_xfer_text_row 19, "verylowsodium"
+    d_xfer_text_row 20, "walkingeye"
+    d_xfer_attr_upper $12, 4, $50
     d_xfer_terminator
+    .assert * - :- <= $100, error
 .ENDPROC
 
 .PROC DataC_Title_Credit5_sEpiScene
@@ -1198,13 +1221,20 @@ _Transfer_sXfer:
     d_addr Draw_sShapeTile_arr_ptr, 0
     D_END
 _Transfer_sXfer:
-    d_xfer_text_row 12, "BETA FEEDBACK"
-    d_xfer_text_row 14, "Gus Prevas"
-    d_xfer_text_row 15, "Jon Moran"
-    d_xfer_text_row 16, "verylowsodium"
-    d_xfer_text_row 17, "walkingeye"
-    d_xfer_attr_upper $1a, 4, $05
+:   d_xfer_text_row 9, "SUPER BACKERS"
+    d_xfer_text_row 11, "Placeholder Name 01"
+    d_xfer_text_row 12, "Placeholder Name 02"
+    d_xfer_text_row 13, "Placeholder Name 03"
+    d_xfer_text_row 14, "Placeholder Name 04"
+    d_xfer_text_row 15, "Placeholder Name 05"
+    d_xfer_text_row 16, "Placeholder Name 06"
+    d_xfer_text_row 17, "Placeholder Name 07"
+    d_xfer_text_row 18, "Placeholder Name 08"
+    d_xfer_text_row 19, "Placeholder Name 09"
+    d_xfer_text_row 20, "Placeholder Name 10"
+    d_xfer_attr_upper $12, 4, $05
     d_xfer_terminator
+    .assert * - :- <= $100, error
 .ENDPROC
 
 .PROC DataC_Title_Credit6_sEpiScene
@@ -1219,13 +1249,20 @@ _Transfer_sXfer:
     d_addr Draw_sShapeTile_arr_ptr, 0
     D_END
 _Transfer_sXfer:
-    d_xfer_text_row 12, "MANUAL DESIGN/ART"
-    d_xfer_text_row 14, "Barbara Steele"
-    d_xfer_text_row 15, "Guy Steele"
-    d_xfer_text_row 16, "Holly Steele"
-    d_xfer_text_row 17, "Stephanie Steele"
-    d_xfer_attr_upper $19, 6, $05
+:   d_xfer_text_row 9, "SUPER BACKERS"
+    d_xfer_text_row 11, "Placeholder Name 11"
+    d_xfer_text_row 12, "Placeholder Name 12"
+    d_xfer_text_row 13, "Placeholder Name 13"
+    d_xfer_text_row 14, "Placeholder Name 14"
+    d_xfer_text_row 15, "Placeholder Name 15"
+    d_xfer_text_row 16, "Placeholder Name 16"
+    d_xfer_text_row 17, "Placeholder Name 17"
+    d_xfer_text_row 18, "Placeholder Name 18"
+    d_xfer_text_row 19, "Placeholder Name 19"
+    d_xfer_text_row 20, "Placeholder Name 20"
+    d_xfer_attr_upper $12, 4, $05
     d_xfer_terminator
+    .assert * - :- <= $100, error
 .ENDPROC
 
 .PROC DataC_Title_Credit7_sEpiScene
@@ -1233,17 +1270,27 @@ _Transfer_sXfer:
     d_addr Terrain_sTileset_ptr, DataA_Room_Core_sTileset
     d_addr TerrainData_ptr, 0
     d_byte TerrainOffset_u8, 0
-    d_byte ScreenScrollY_u8, 4
+    d_byte ScreenScrollY_u8, 0
     d_addr Transfer_sXfer_ptr, _Transfer_sXfer
     d_byte Chr04Bank_u8, <.bank(Ppu_ChrBgFontUpper)
     d_byte Chr18Bank_u8, <.bank(Ppu_ChrObjPause)
     d_addr Draw_sShapeTile_arr_ptr, 0
     D_END
 _Transfer_sXfer:
-    d_xfer_text_row 14, "PUBLISHING"
-    d_xfer_text_row 16, "The Retro Room"
-    d_xfer_attr_upper $1a, 4, $50
+:   d_xfer_text_row 9, "SUPER BACKERS"
+    d_xfer_text_row 11, "Placeholder Name 21"
+    d_xfer_text_row 12, "Placeholder Name 22"
+    d_xfer_text_row 13, "Placeholder Name 23"
+    d_xfer_text_row 14, "Placeholder Name 24"
+    d_xfer_text_row 15, "Placeholder Name 25"
+    d_xfer_text_row 16, "Placeholder Name 26"
+    d_xfer_text_row 17, "Placeholder Name 27"
+    d_xfer_text_row 18, "Placeholder Name 28"
+    d_xfer_text_row 19, "Placeholder Name 29"
+    d_xfer_text_row 20, "Placeholder Name 30"
+    d_xfer_attr_upper $12, 4, $05
     d_xfer_terminator
+    .assert * - :- <= $100, error
 .ENDPROC
 
 .PROC DataC_Title_Credit8_sEpiScene
@@ -1251,19 +1298,27 @@ _Transfer_sXfer:
     d_addr Terrain_sTileset_ptr, DataA_Room_Core_sTileset
     d_addr TerrainData_ptr, 0
     d_byte TerrainOffset_u8, 0
-    d_byte ScreenScrollY_u8, 4
+    d_byte ScreenScrollY_u8, 0
     d_addr Transfer_sXfer_ptr, _Transfer_sXfer
     d_byte Chr04Bank_u8, <.bank(Ppu_ChrBgFontUpper)
     d_byte Chr18Bank_u8, <.bank(Ppu_ChrObjPause)
     d_addr Draw_sShapeTile_arr_ptr, 0
     D_END
 _Transfer_sXfer:
-    d_xfer_text_row 13, "SPECIAL THANKS"
-    d_xfer_text_row 15, "Holly and Emily"
-    d_xfer_text_row 16, "ca65"
-    d_xfer_text_row 17, "NesDev.org"
-    d_xfer_attr_upper $1a, 4, $05
+:   d_xfer_text_row 9, "SUPER BACKERS"
+    d_xfer_text_row 11, "Placeholder Name 31"
+    d_xfer_text_row 12, "Placeholder Name 32"
+    d_xfer_text_row 13, "Placeholder Name 33"
+    d_xfer_text_row 14, "Placeholder Name 34"
+    d_xfer_text_row 15, "Placeholder Name 35"
+    d_xfer_text_row 16, "Placeholder Name 36"
+    d_xfer_text_row 17, "Placeholder Name 37"
+    d_xfer_text_row 18, "Placeholder Name 38"
+    d_xfer_text_row 19, "Placeholder Name 39"
+    d_xfer_text_row 20, "Placeholder Name 40"
+    d_xfer_attr_upper $12, 4, $05
     d_xfer_terminator
+    .assert * - :- <= $100, error
 .ENDPROC
 
 .PROC DataC_Title_Dedication_sEpiScene
@@ -1278,8 +1333,50 @@ _Transfer_sXfer:
     d_addr Draw_sShapeTile_arr_ptr, 0
     D_END
 _Transfer_sXfer:
-    d_xfer_text_row 15, "FOR GREAT JUSTIN"
+:   d_xfer_text_row 15, "FOR GREAT JUSTIN"
     d_xfer_terminator
+    .assert * - :- <= $100, error
+.ENDPROC
+
+.PROC DataC_Title_Credit9_sEpiScene
+    D_STRUCT sEpiScene
+    d_addr Terrain_sTileset_ptr, DataA_Room_Core_sTileset
+    d_addr TerrainData_ptr, 0
+    d_byte TerrainOffset_u8, 0
+    d_byte ScreenScrollY_u8, 0
+    d_addr Transfer_sXfer_ptr, _Transfer_sXfer
+    d_byte Chr04Bank_u8, <.bank(Ppu_ChrBgFontUpper)
+    d_byte Chr18Bank_u8, <.bank(Ppu_ChrObjPause)
+    d_addr Draw_sShapeTile_arr_ptr, 0
+    D_END
+_Transfer_sXfer:
+:   d_xfer_text_row 12, "SPECIAL THANKS"
+    d_xfer_text_row 14, "Placeholder 1"
+    d_xfer_text_row 15, "Placeholder 2"
+    d_xfer_text_row 16, "ca65"
+    d_xfer_text_row 17, "NesDev.org"
+    d_xfer_attr_upper $1a, 4, $05
+    d_xfer_terminator
+    .assert * - :- <= $100, error
+.ENDPROC
+
+.PROC DataC_Title_Credit10_sEpiScene
+    D_STRUCT sEpiScene
+    d_addr Terrain_sTileset_ptr, DataA_Room_Core_sTileset
+    d_addr TerrainData_ptr, 0
+    d_byte TerrainOffset_u8, 0
+    d_byte ScreenScrollY_u8, 4
+    d_addr Transfer_sXfer_ptr, _Transfer_sXfer
+    d_byte Chr04Bank_u8, <.bank(Ppu_ChrBgFontUpper)
+    d_byte Chr18Bank_u8, <.bank(Ppu_ChrObjPause)
+    d_addr Draw_sShapeTile_arr_ptr, 0
+    D_END
+_Transfer_sXfer:
+:   d_xfer_text_row 14, "PUBLISHED BY"
+    d_xfer_text_row 16, "The Retro Room"
+    d_xfer_attr_upper $1a, 4, $50
+    d_xfer_terminator
+    .assert * - :- <= $100, error
 .ENDPROC
 
 ;;; Loads the current epilogue scene and tileset into Zp_Current_sEpiScene and
@@ -1330,6 +1427,8 @@ _CopyTileset:
     d_entry table, Credit8,    DataC_Title_Credit8_sEpiScene
     d_entry table, Boss8,      DataC_Title_Boss8_sEpiScene
     d_entry table, Dedication, DataC_Title_Dedication_sEpiScene
+    d_entry table, Credit9,    DataC_Title_Credit9_sEpiScene
+    d_entry table, Credit10,   DataC_Title_Credit10_sEpiScene
     D_END
 .ENDREPEAT
 .ENDPROC
