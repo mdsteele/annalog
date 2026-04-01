@@ -158,11 +158,15 @@ run: $(ROM_BIN_FILE) $(ROM_BIN_FILE).ram.nl $(ROM_BIN_FILE).3.nl
 listen: $(NSF_BIN_FILE)
 	open -a 'Audio Overload' $<
 
-.PHONY: test
-test: $(SIM65_BIN_FILES)
-	python3 tests/lint.py
+.PHONY: sim65tests
+sim65tests: $(SIM65_BIN_FILES)
 	@for BIN in $^; do echo sim65 $$BIN; sim65 $$BIN || exit 1; done
+
+.PHONY: test
+test: $(ROM_BIN_FILE) sim65tests
+	python3 tests/lint.py
 	python3 tests/scenario.py
+	python3 tests/genie.py
 	python3 tests/style.py
 
 .PHONY: clean
