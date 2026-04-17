@@ -29,13 +29,20 @@ GENIE_CODES = [
     'AAOZAAGA',  # allow use of unpowered machines
     'AVUZLPVZ',  # ignore machine errors
     'AAKXTAZA',  # start with B register available
+    'APXZKZEL',  # machines always have maximum RAM
+    'AAKXOGPA',  # most machines move faster
+    'APOXLTAT',  # rapid-fire cannon machines
+    'AEOXKOYL',  # launcher machines have infinite ammo
     'UYSZLXKN',  # super jump
     'XYSZLXKN',  # mega-jump
     'OYSZLXKN',  # super mega-jump
     'AAUZGXYX',  # jump in mid-air
+    'AVKZYZSA',  # dive deeper underwater
     'ENVZUYEI',  # reveal entire minimap
+    'AAKLAUZA',  # reveal all papers
     'OAEZLAPA',  # reverse gravity
     'YAXXZPAO',  # coyote physics
+    'AVEONPXZ',  # freeze speedrun timer
     'AONXIIEI',  # crabs don't turn around randomly
     'OYOZYEOL',  # remove all crabs from the game
 ]
