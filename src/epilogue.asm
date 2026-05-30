@@ -1222,16 +1222,16 @@ _Transfer_sXfer:
     D_END
 _Transfer_sXfer:
 :   d_xfer_text_row 9, "SUPER BACKERS"
-    d_xfer_text_row 11, "Placeholder Name 01"
-    d_xfer_text_row 12, "Placeholder Name 02"
-    d_xfer_text_row 13, "Placeholder Name 03"
-    d_xfer_text_row 14, "Placeholder Name 04"
-    d_xfer_text_row 15, "Placeholder Name 05"
-    d_xfer_text_row 16, "Placeholder Name 06"
-    d_xfer_text_row 17, "Placeholder Name 07"
-    d_xfer_text_row 18, "Placeholder Name 08"
-    d_xfer_text_row 19, "Placeholder Name 09"
-    d_xfer_text_row 20, "Placeholder Name 10"
+    d_xfer_text_row 11, "Aaron Schmitt"
+    d_xfer_text_row 12, "Alex Beene"
+    d_xfer_text_row 13, "alwaysdoit"
+    d_xfer_text_row 14, "Andrew Cove"
+    d_xfer_text_row 15, "Andrew Saxe"
+    d_xfer_text_row 16, "BaghiraMusic"
+    d_xfer_text_row 17, "Bogomil76"
+    d_xfer_text_row 18, "Brayden Waltz"
+    d_xfer_text_row 19, "Brayden White"
+    d_xfer_text_row 20, "Carlos Noguera"
     d_xfer_attr_upper $12, 4, $05
     d_xfer_terminator
     .assert * - :- <= $100, error
@@ -1250,16 +1250,16 @@ _Transfer_sXfer:
     D_END
 _Transfer_sXfer:
 :   d_xfer_text_row 9, "SUPER BACKERS"
-    d_xfer_text_row 11, "Placeholder Name 11"
-    d_xfer_text_row 12, "Placeholder Name 12"
-    d_xfer_text_row 13, "Placeholder Name 13"
-    d_xfer_text_row 14, "Placeholder Name 14"
-    d_xfer_text_row 15, "Placeholder Name 15"
-    d_xfer_text_row 16, "Placeholder Name 16"
-    d_xfer_text_row 17, "Placeholder Name 17"
-    d_xfer_text_row 18, "Placeholder Name 18"
-    d_xfer_text_row 19, "Placeholder Name 19"
-    d_xfer_text_row 20, "Placeholder Name 20"
+    d_xfer_text_row 11, "Chris Kee"
+    d_xfer_text_row 12, "Civilian"
+    d_xfer_text_row 13, .sprintf("  Colby Haag %c", $98)
+    d_xfer_text_row 14, .sprintf("Damien Darmand%c", $99)
+    d_xfer_text_row 15, "Daniel Hui"
+    d_xfer_text_row 16, "Dave Holets"
+    d_xfer_text_row 17, "Diana L."
+    d_xfer_text_row 18, .sprintf("DPS2004 %cDaphne S%c", $9e, $9f)
+    d_xfer_text_row 19, .sprintf("Dylan `Clan' Possama%c", $9d)
+    d_xfer_text_row 20, "hcs"
     d_xfer_attr_upper $12, 4, $05
     d_xfer_terminator
     .assert * - :- <= $100, error
@@ -1278,16 +1278,16 @@ _Transfer_sXfer:
     D_END
 _Transfer_sXfer:
 :   d_xfer_text_row 9, "SUPER BACKERS"
-    d_xfer_text_row 11, "Placeholder Name 21"
-    d_xfer_text_row 12, "Placeholder Name 22"
-    d_xfer_text_row 13, "Placeholder Name 23"
-    d_xfer_text_row 14, "Placeholder Name 24"
-    d_xfer_text_row 15, "Placeholder Name 25"
-    d_xfer_text_row 16, "Placeholder Name 26"
-    d_xfer_text_row 17, "Placeholder Name 27"
-    d_xfer_text_row 18, "Placeholder Name 28"
-    d_xfer_text_row 19, "Placeholder Name 29"
-    d_xfer_text_row 20, "Placeholder Name 30"
+    d_xfer_text_row 11, "HeatGuyStu"
+    d_xfer_text_row 12, "James DeLuca"
+    d_xfer_text_row 13, "James Maurice"
+    d_xfer_text_row 14, "Jesse Thorn"
+    d_xfer_text_row 15, "Jonathan"
+    d_xfer_text_row 16, "Keenan Hecht"
+    d_xfer_text_row 17, "Lee Hathcock"
+    d_xfer_text_row 18, "Malort"
+    d_xfer_text_row 19, "Matthew Lotti"
+    d_xfer_text_row 20, "Michael H Turner"
     d_xfer_attr_upper $12, 4, $05
     d_xfer_terminator
     .assert * - :- <= $100, error
@@ -1306,16 +1306,16 @@ _Transfer_sXfer:
     D_END
 _Transfer_sXfer:
 :   d_xfer_text_row 9, "SUPER BACKERS"
-    d_xfer_text_row 11, "Placeholder Name 31"
-    d_xfer_text_row 12, "Placeholder Name 32"
-    d_xfer_text_row 13, "Placeholder Name 33"
-    d_xfer_text_row 14, "Placeholder Name 34"
-    d_xfer_text_row 15, "Placeholder Name 35"
-    d_xfer_text_row 16, "Placeholder Name 36"
-    d_xfer_text_row 17, "Placeholder Name 37"
-    d_xfer_text_row 18, "Placeholder Name 38"
-    d_xfer_text_row 19, "Placeholder Name 39"
-    d_xfer_text_row 20, "Placeholder Name 40"
+    d_xfer_text_row 11, "rabideau"
+    d_xfer_text_row 12, "Robert fireturtle Oliveira"
+    d_xfer_text_row 13, "Rocco Buffalino"
+    d_xfer_text_row 14, .sprintf("Ryan %cFaub%c Fauble", $96, $97)
+    d_xfer_text_row 15, "SkinnyLegs"
+    d_xfer_text_row 16, "Steven M. Basile Jr."
+    d_xfer_text_row 17, "Tero Lahti"
+    d_xfer_text_row 18, "Terry `Doc' Jordan"
+    d_xfer_text_row 19, .sprintf("Uros %cMucky%c Colovic", $96, $97)
+    d_xfer_text_row 20, "Zac Cochran"
     d_xfer_attr_upper $12, 4, $05
     d_xfer_terminator
     .assert * - :- <= $100, error
@@ -1351,9 +1351,9 @@ _Transfer_sXfer:
     D_END
 _Transfer_sXfer:
 :   d_xfer_text_row 12, "SPECIAL THANKS"
-    d_xfer_text_row 14, "Placeholder 1"
-    d_xfer_text_row 15, "Placeholder 2"
-    d_xfer_text_row 16, "ca65"
+    d_xfer_text_row 14, "cc65 Project"
+    d_xfer_text_row 15, "FCEUX Project"
+    d_xfer_text_row 16, "Krikzz"
     d_xfer_text_row 17, "NesDev.org"
     d_xfer_attr_upper $1a, 4, $05
     d_xfer_terminator
