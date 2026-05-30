@@ -51,6 +51,10 @@ kNumCreditsRows = 24
 ;;; The number of tile columns between the left and right borders/margins of
 ;;; the credits window.
 kNumCreditsCols = 26
+;;; The maximum permitted width of the version string.  A version string wider
+;;; than this will cause addresses to shift around, breaking some of the
+;;; published Game Genie codes.
+.DEFINE kMaxVersionWidth 21
 
 ;;;=========================================================================;;;
 
@@ -158,8 +162,14 @@ _FadeIn:
 _Version:
     ;; This last row appears just below the window border:
     .include "../out/version"
-    .assert (* - _Version) < kNumCreditsCols, error
-    .byte $c0 | (kNumCreditsCols - (* - _Version))
+    .assert (* - _Version) <= kMaxVersionWidth, error
+    ;; Pad the version string with literal spaces out to its max width; this
+    ;; ensures that the size of this data block doesn't change when the version
+    ;; number changes.
+    .repeat kMaxVersionWidth - (* - _Version)
+    .byte " "
+    .endrepeat
+    .byte $c0 | (kNumCreditsCols - kMaxVersionWidth)
 .ENDPROC
 
 ;;; Draws one row of the text for the credits window.
