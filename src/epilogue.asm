@@ -1282,7 +1282,7 @@ _Transfer_sXfer:
     d_xfer_text_row 12, "James DeLuca"
     d_xfer_text_row 13, "James Maurice"
     d_xfer_text_row 14, "Jesse Thorn"
-    d_xfer_text_row 15, "Jonathan"
+    d_xfer_text_row 15, "jgkspsx "
     d_xfer_text_row 16, "Keenan Hecht"
     d_xfer_text_row 17, "Lee Hathcock"
     d_xfer_text_row 18, "Malort"
