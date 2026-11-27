@@ -57,7 +57,7 @@ h1 img { max-width: 100%; }
 
 header > nav {
     margin: 0 auto;
-    max-width: 640px;
+    max-width: 480px;
 }
 header > nav > a {
     color: #fff;
@@ -76,6 +76,10 @@ header > nav > a:active {
     left: 2px;
     text-shadow: none;
     top: 2px;
+}
+
+.itch {
+  margin-left: 26px;
 }
 
 .video {
