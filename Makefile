@@ -209,7 +209,7 @@ $(WAV2PCM): build/wav2pcm.c
 #=============================================================================#
 # Generated files:
 
-$(TILE_OUT_DIR)/%.chr: src/tiles/%.ahi $(AHI2CHR)
+$(TILE_CHR_FILES): $(TILE_OUT_DIR)/%.chr: src/tiles/%.ahi $(AHI2CHR)
 	@echo "Converting $<"
 	@mkdir -p $(@D)
 	@$(AHI2CHR) < $< > $@
@@ -227,44 +227,46 @@ $(DATA_OUT_DIR)/title.map: src/title.bg $(BG2MAP)
 	@$(BG2MAP) < $< > $@
 .SECONDARY: $(DATA_OUT_DIR)/title.map
 
-$(EPILOGUE_OUT_DIR)/%.epi: src/epilogue/%.bg $(BG2EPI)
+$(EPILOGUE_EPI_FILES): $(EPILOGUE_OUT_DIR)/%.epi: src/epilogue/%.bg $(BG2EPI)
 	@echo "Converting $<"
 	@mkdir -p $(@D)
 	@$(BG2EPI) < $< > $@
 .SECONDARY: $(EPILOGUE_EPI_FILES)
 
-$(ROOM_OUT_DIR)/%.room: src/rooms/%.bg $(BG2ROOM)
+$(ROOM_ROOM_FILES): $(ROOM_OUT_DIR)/%.room: src/rooms/%.bg $(BG2ROOM)
 	@echo "Converting $<"
 	@mkdir -p $(@D)
 	@$(BG2ROOM) < $< > $@
 .SECONDARY: $(ROOM_ROOM_FILES)
 
-$(MUSIC_OUT_DIR)/%.asm: src/music/%.sng $(SNG2ASM)
+$(MUSIC_ASM_FILES): $(MUSIC_OUT_DIR)/%.asm: src/music/%.sng $(SNG2ASM)
 	@echo "Generating $@"
 	@mkdir -p $(@D)
 	@$(SNG2ASM) < $< > $@
 .SECONDARY: $(MUSIC_ASM_FILES)
 
-$(TEXT_OUT_DIR)/%.asm: src/text/%.txt build/text2asm.py
+$(TEXT_ASM_FILES): $(TEXT_OUT_DIR)/%.asm: src/text/%.txt build/text2asm.py
 	@echo "Generating $@"
 	@mkdir -p $(@D)
 	@python3 build/text2asm.py $< > $@
 .SECONDARY: $(TEXT_ASM_FILES)
 
-$(TSET_OUT_DIR)/%.asm: src/tilesets/%.bg $(BG2TSET) $(TILE_AHI_FILES)
+$(TSET_ASM_FILES): $(TSET_OUT_DIR)/%.asm: \
+  src/tilesets/%.bg $(BG2TSET) $(TILE_AHI_FILES)
 	@echo "Generating $@"
 	@mkdir -p $(@D)
 	@mkdir -p $(OUTDIR)/blocks
 	@$(BG2TSET) $* < $< > $@
 .SECONDARY: $(TSET_ASM_FILES)
 
-$(DM_OUT_DIR)/%.dm: src/samples/%.wav $(WAV2DM)
+$(INST_DM_FILES) $(SFX_DM_FILES): $(DM_OUT_DIR)/%.dm: \
+  src/samples/%.wav $(WAV2DM)
 	@echo "Converting $<"
 	@mkdir -p $(@D)
 	@$(WAV2DM) < $< > $@
 .SECONDARY: $(INST_DM_FILES) $(SFX_DM_FILES)
 
-$(PCM_OUT_DIR)/%.pcm: src/pcm/%.wav $(WAV2PCM)
+$(PCM_FILES): $(PCM_OUT_DIR)/%.pcm: src/pcm/%.wav $(WAV2PCM)
 	@echo "Converting $<"
 	@mkdir -p $(@D)
 	@$(WAV2PCM) < $< > $@
@@ -290,7 +292,7 @@ $(VERSION_FILE): FORCE
 #=============================================================================#
 # ASM tests:
 
-$(SIM65_OUT_DIR)/%.o: tests/%.asm $(INC_FILES)
+$(SIM65_OBJ_FILES): $(SIM65_OUT_DIR)/%.o: tests/%.asm $(INC_FILES)
 	@echo "Assembling $<"
 	@mkdir -p $(@D)
 	@ca65 --target sim6502 -o $@ $<
@@ -376,15 +378,15 @@ $(OBJDIR)/rooms/%.o: src/rooms/%.asm $(INC_FILES) $(ROOM_OUT_DIR)/%.room
 $(OBJDIR)/%.o: src/%.asm $(INC_FILES)
 	$(compile-asm)
 
-$(MUSIC_OUT_DIR)/%.o: $(MUSIC_OUT_DIR)/%.asm $(INC_FILES)
+$(MUSIC_OBJ_FILES): $(MUSIC_OUT_DIR)/%.o: $(MUSIC_OUT_DIR)/%.asm $(INC_FILES)
 	$(compile-asm)
 .SECONDARY: $(MUSIC_OBJ_FILES)
 
-$(TEXT_OUT_DIR)/%.o: $(TEXT_OUT_DIR)/%.asm $(INC_FILES)
+$(TEXT_OBJ_FILES): $(TEXT_OUT_DIR)/%.o: $(TEXT_OUT_DIR)/%.asm $(INC_FILES)
 	$(compile-asm)
 .SECONDARY: $(TEXT_OBJ_FILES)
 
-$(TSET_OUT_DIR)/%.o: $(TSET_OUT_DIR)/%.asm $(INC_FILES)
+$(TSET_OBJ_FILES): $(TSET_OUT_DIR)/%.o: $(TSET_OUT_DIR)/%.asm $(INC_FILES)
 	$(compile-asm)
 .SECONDARY: $(TSET_OBJ_FILES)
 
