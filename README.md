@@ -2,9 +2,14 @@
 
 [![Build Status](https://github.com/mdsteele/annalog/actions/workflows/tests.yml/badge.svg)](https://github.com/mdsteele/annalog/actions/workflows/tests.yml)
 
-*Annalog* is a programming metroidvania for the NES (currently in beta).
+*Annalog* is a programming metroidvania for the NES.  It is available in
+digital form from several venues, or as a physical NES cartridge (complete with
+printed manual and box) published by The Retro Room Games.
 
-https://mdsteele.games/annalog/
+* Official site: https://mdsteele.games/annalog/
+* Purchase a physical cart: https://theretroroomgames.com/products/annalog
+* Download it on itch: https://mdsteele.itch.io/annalog
+* Play it on Steam: https://store.steampowered.com/app/4802510/Annalog/
 
 ## Building
 
